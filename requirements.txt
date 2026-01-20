@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+flask
+prometheus-client
+opentelemetry-api
+opentelemetry-sdk
+opentelemetry-instrumentation-fastapi 
+opentelemetry-exporter-jaeger-thrift
+deprecated 
+gunicorn
+opentelemetry-exporter-otlp

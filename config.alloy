@@ -1,0 +1,65 @@
+// --- METRICS (PROMETHEUS) ---
+prometheus.scrape "python_app" {
+  targets = [{"__address__" = "localhost:8000"}]
+  forward_to = [prometheus.remote_write.grafanacloud.receiver]
+}
+
+prometheus.remote_write "grafanacloud" {
+  endpoint {
+    url = "https://prometheus-prod-66-prod-us-east-3.grafana.net/api/prom/push"
+    basic_auth {
+      username = "2864151"
+      password = "glc_eyJvIjoiMTYxODI5NiIsIm4iOiJzdGFjay0xNDY5OTU5LWFsbG95LW15bGFwdG9wYWxsb3kiLCJrIjoiMjh2bzYwVHp0N1c2UDJWYks4Y0UxN29NIiwibSI6eyJyIjoicHJvZC11cy1lYXN0LTMifX0="
+    }
+  }
+}
+
+// --- LOGS (LOKI) ---
+local.file_match "fastapi_log_file" {
+    path_targets = [{
+        "__path__" = "C:\\temp\\fastapi_logs\\app.log", 
+        "job"      = "fastapi_logs",
+        "instance" = "localhost",
+    }]
+}
+
+loki.source.file "fastapi_logs" {
+    targets    = local.file_match.fastapi_log_file.targets
+    forward_to = [loki.write.grafanacloud.receiver]
+}
+
+loki.write "grafanacloud" {
+    endpoint {
+        url = "https://logs-prod-042.grafana.net/loki/api/v1/push"
+        basic_auth {
+            username = "1427752"
+            password = "glc_eyJvIjoiMTYxODI5NiIsIm4iOiJzdGFjay0xNDY5OTU5LWFsbG95LW15bGFwdG9wYWxsb3kiLCJrIjoiMjh2bzYwVHp0N1c2UDJWYks4Y0UxN29NIiwibSI6eyJyIjoicHJvZC11cy1lYXN0LTMifX0="
+        }
+    }
+}
+
+// --- TRACES (TEMPO / OTLP) ---
+// UPDATED: Changed from Jaeger to OTLP to match your new Python code
+otelcol.receiver.otlp "default" {
+  grpc {
+    endpoint = "0.0.0.0:4317"
+  }
+  http {
+    endpoint = "0.0.0.0:4318"
+  }
+  output {
+    traces = [otelcol.exporter.otlp.grafanacloud.input]
+  }
+}
+
+otelcol.exporter.otlp "grafanacloud" {
+  client {
+    endpoint = "https://tempo-prod-30-prod-us-east-3.grafana.net:443" 
+    auth     = otelcol.auth.basic.grafanacloud.handler
+  }
+}
+
+otelcol.auth.basic "grafanacloud" {
+  username = "1422062" 
+  password = "glc_eyJvIjoiMTYxODI5NiIsIm4iOiJzdGFjay0xNDY5OTU5LWFsbG95LW15bGFwdG9wYWxsb3kiLCJrIjoiMjh2bzYwVHp0N1c2UDJWYks4Y0UxN29NIiwibSI6eyJyIjoicHJvZC11cy1lYXN0LTMifX0="
+}
