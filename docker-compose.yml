@@ -52,3 +52,10 @@ services:
       - ./logs:/var/log/fastapi
     depends_on: 
       - loki 
+
+  jaeger: 
+    image: jaegertracing/all-in-one:latest
+    ports: 
+      - "16686:16686" # Jaeger UI 
+      - "4317:4317"   # OTLPgRPC receiver 
+      - "4318:4318"   # OTLP HTTP reciever 
