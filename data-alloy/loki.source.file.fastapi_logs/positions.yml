@@ -1,0 +1,4 @@
+positions:
+  ? path: C:\temp\fastapi_logs\app.log
+    labels: '{instance="localhost", job="fastapi_logs"}'
+  : "102624"

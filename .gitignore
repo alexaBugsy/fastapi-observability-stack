@@ -1,0 +1,5 @@
+alloy-windows-amd64.exe
+/logs
+__pycache__/
+*.pyc 
+.env

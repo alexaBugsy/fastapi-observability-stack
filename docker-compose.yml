@@ -12,13 +12,7 @@ services:
       - jaeger
     environment: 
       - PYTHONUNBUFFERED=1 
-  jaeger: 
-    image: jaegertracing/all-in-one:1.42
-    container_name: jaeger
-    ports: 
-      - "6831:6831/udp"
-      - "16686:16686"
-
+  
   prometheus: 
     image: prom/prometheus:latest
     container_name: prometheus 
@@ -52,10 +46,11 @@ services:
       - ./logs:/var/log/fastapi
     depends_on: 
       - loki 
-
+ 
   jaeger: 
-    image: jaegertracing/all-in-one:latest
+    image: jaegertracing/all-in-one:1.42
+    container_name: jaeger
     ports: 
-      - "16686:16686" # Jaeger UI 
-      - "4317:4317"   # OTLPgRPC receiver 
-      - "4318:4318"   # OTLP HTTP reciever 
+      - "6831:6831/udp" # Jaeger agent (UDP)
+      - "16686:16686"   # Jaeger UI 
+      

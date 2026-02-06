@@ -39,7 +39,7 @@ loki.write "grafanacloud" {
 }
 
 // --- TRACES (TEMPO / OTLP) ---
-// UPDATED: Changed from Jaeger to OTLP to match your new Python code
+// UPDATED: Changed from Jaeger to OTLP
 otelcol.receiver.otlp "default" {
   grpc {
     endpoint = "0.0.0.0:4317"
